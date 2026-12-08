@@ -89,6 +89,91 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+
+#tablet-vk-overlay {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 9999;
+	background: rgba(24, 22, 30, 0.96);
+	border-bottom: 2px solid #ffe08a;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+	padding: 12px 14px;
+	box-sizing: border-box;
+	font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+	touch-action: manipulation;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+#tablet-vk-overlay.active {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+#tablet-vk-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 13px;
+	color: #ffe08a;
+}
+
+#tablet-vk-actions {
+	display: flex;
+	gap: 8px;
+}
+
+#tablet-vk-done, #tablet-vk-cancel {
+	border: none;
+	border-radius: 8px;
+	padding: 8px 14px;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+#tablet-vk-done {
+	background: #ffe08a;
+	color: #1c1924;
+}
+
+#tablet-vk-cancel {
+	background: #3d394a;
+	color: #f0eee9;
+}
+
+#tablet-vk-input, #tablet-vk-textarea {
+	width: 100%;
+	box-sizing: border-box;
+	background: #2b2736;
+	color: #ffffff;
+	border: 1.5px solid #8a7f63;
+	border-radius: 8px;
+	padding: 10px 12px;
+	font-size: 16px;
+	line-height: 1.5;
+	font-family: inherit;
+	outline: none;
+	touch-action: manipulation;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+#tablet-vk-input:focus, #tablet-vk-textarea:focus {
+	border-color: #ffe08a;
+}
+
+#tablet-vk-textarea {
+	min-height: 110px;
+	max-height: 35vh;
+	resize: vertical;
+}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -109,9 +194,29 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+window.__poemDownloadTxt = function (virtualPath, uint8Data) {
+	try {
+		const filename = (virtualPath || 'poem.txt').split('/').pop() || 'poem.txt';
+		const blob = new Blob([uint8Data], { type: 'text/plain;charset=utf-8' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = filename;
+		document.body.appendChild(a);
+		a.click();
+		setTimeout(function () {
+			document.body.removeChild(a);
+			URL.revokeObjectURL(url);
+		}, 1000);
+	} catch (e) {
+		console.warn('Poem download failed:', e);
+	}
+};
+		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27525888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":27525888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
